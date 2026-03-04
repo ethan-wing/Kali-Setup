@@ -30,9 +30,19 @@ mkdir -p "$OPT"
 # ─── System deps ──────────────────────────────────────────────────────────────
 log "Installing system packages..."
 apt-get update -qq
+
+# Install python3.9-dev only if available, otherwise skip gracefully
+PY39_PKG=""
+if apt-cache show python3.9-dev &>/dev/null 2>&1; then
+    PY39_PKG="python3.9 python3.9-dev"
+    log "python3.9-dev found, will install."
+else
+    warn "python3.9-dev not available in repos — skipping (python3-dev will be used instead)."
+fi
+
 apt-get install -y --no-install-recommends \
     python3 python3-dev python3-venv python3-pip \
-    python3.9 python3.9-dev \
+    $PY39_PKG \
     golang neovim ruby-full \
     libpcap-dev git wget curl \
     bettercap mitm6 pipx \
