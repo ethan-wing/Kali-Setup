@@ -44,7 +44,7 @@ apt-get install -y --no-install-recommends \
     python3 python3-dev python3-venv python3-pip \
     $PY39_PKG \
     golang neovim ruby-full \
-    libpcap-dev git wget curl \
+    libpcap-dev libxml2-dev libxslt1-dev git wget curl \
     bettercap mitm6 pipx \
     certipy-ad
 
@@ -89,7 +89,7 @@ done
 log "Installing Python packages into shared venv..."
 
 # Installable packages (have setup.py / pyproject.toml)
-for tool in impacket lsassy BloodHound.py ldapdomaindump Coercer LdapRelayScan; do
+for tool in impacket lsassy BloodHound.py ldapdomaindump Coercer; do
     log "  Installing ${tool}..."
     "$PIP" install "${OPT}/${tool}"
 done
@@ -99,7 +99,7 @@ log "  Installing python-libpcap..."
 "$PIP" install "${OPT}/python-libpcap"
 
 # requirements.txt-only tools
-for tool in PKINITtools SeeYouCM-Thief PCredz; do
+for tool in PKINITtools SeeYouCM-Thief PCredz LdapRelayScan; do
     req="${OPT}/${tool}/requirements.txt"
     if [[ -f "$req" ]]; then
         log "  Installing ${tool} deps..."
@@ -123,11 +123,11 @@ log "Installing evil-winrm..."
 gem install evil-winrm
 
 # ─── pipx tools ───────────────────────────────────────────────────────────────
-log "Installing donpapi via pipx..."
-pipx install donpapi
-pipx ensurepath
+#log "Installing donpapi via pipx..."
+#pipx install donpapi --preinstall "lxml>=5.0.0"
+#pipx ensurepath
 
-# ─── Valkyrie binary ──────────────────────────────────────────────────────────
+# ─── Valkyrie binary NANO>vImM──────────────────────────────────────────────────────────
 log "Installing Valkyrie..."
 mkdir -p "${OPT}/Valkyrie"
 wget -qO "${OPT}/Valkyrie/valk2" \
